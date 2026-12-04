@@ -103,26 +103,26 @@ export function SiteHeader() {
         }`}
       >
         <div className="max-w-6xl mx-auto px-4">
-          <div className="flex justify-between items-center h-16">
+          <div className="relative flex justify-between items-center h-16">
             <a
               href="#home"
               aria-label="Emmanuel Tabah home"
               onClick={() => setMenuOpen(false)}
-              className="group flex items-center gap-2"
+              className="group flex items-center gap-2 flex-shrink-0"
             >
               <div className="w-10 h-10 rounded-full border-2 border-[#3DDC84] dark:border-[#4B8BBE] bg-gray-900 dark:bg-gray-950 text-white flex items-center justify-center font-bold text-sm tracking-tight shadow-sm transition-transform duration-300 group-hover:scale-105">
                 ET<span className="text-[#3DDC84] dark:text-[#4B8BBE]">.</span>
               </div>
             </a>
 
-            <div className="hidden md:flex items-center space-x-8 pr-10">
+            <div className="hidden md:flex items-center md:space-x-6 lg:space-x-8 md:absolute md:left-1/2 md:-translate-x-1/2">
               {NAV_LINKS.map(({ id, href, text, Icon }) => {
                 const isActive = activeSection === id;
                 return (
                   <a
                     key={id}
                     href={href}
-                    className={`flex items-center gap-2 text-sm font-medium transition-colors ${
+                    className={`flex items-center gap-2 text-sm font-medium whitespace-nowrap transition-colors ${
                       isActive
                         ? "text-[#16a34a] dark:text-[#4B8BBE]"
                         : "text-gray-700 dark:text-gray-300 hover:text-[#3DDC84] dark:hover:text-[#4B8BBE]"
