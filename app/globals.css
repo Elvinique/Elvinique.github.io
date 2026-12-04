@@ -212,37 +212,51 @@ a {
 .hero-name-shimmer {
   background-image: linear-gradient(
     110deg,
-    #16a34a 0%,
+    #15803d 0%,
     #3ddc84 22%,
-    #4b8bbe 50%,
-    #38bdf8 72%,
-    #3ddc84 90%,
-    #16a34a 100%
+    #4b8bbe 40%,
+    #a7f3d0 50%,
+    #38bdf8 60%,
+    #4b8bbe 78%,
+    #15803d 100%
   );
-  background-size: 220% auto;
-  animation: name-shimmer 7s ease-in-out infinite;
+  background-size: 280% auto;
+  animation: name-shimmer 4.8s linear infinite;
 }
 
 .dark .hero-name-shimmer {
   background-image: linear-gradient(
     110deg,
     #3ddc84 0%,
-    #4b8bbe 28%,
-    #60a5fa 52%,
-    #3ddc84 78%,
+    #4b8bbe 24%,
+    #e0f2fe 48%,
+    #60a5fa 62%,
+    #3ddc84 82%,
     #4b8bbe 100%
   );
+  background-size: 280% auto;
 }
 
 @keyframes name-shimmer {
   0% {
-    background-position: 0% center;
-  }
-  50% {
-    background-position: 100% center;
+    background-position: 200% center;
   }
   100% {
-    background-position: 0% center;
+    background-position: -80% center;
+  }
+}
+
+.hero-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.96);
+  animation: letter-reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes letter-reveal {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -266,21 +280,6 @@ a {
   }
 }
 
-@keyframes role-enter {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 6px, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.role-fade-in {
-  animation: role-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
 .portrait-ring-spin {
   animation: ring-spin 16s linear infinite;
 }
@@ -288,32 +287,6 @@ a {
 @keyframes ring-spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-.float-chip-1 {
-  animation: float-chip 5.2s ease-in-out infinite;
-}
-
-.float-chip-2 {
-  animation: float-chip 6.1s ease-in-out 0.8s infinite;
-}
-
-.float-chip-3 {
-  animation: float-chip 5.6s ease-in-out 1.4s infinite;
-}
-
-.float-chip-4 {
-  animation: float-chip 6.4s ease-in-out 0.4s infinite;
-}
-
-@keyframes float-chip {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -6px, 0);
   }
 }
 
@@ -328,7 +301,8 @@ a {
   }
 
   .reveal-block,
-  .hero-entrance {
+  .hero-entrance,
+  .hero-letter {
     opacity: 1 !important;
     transform: none !important;
   }

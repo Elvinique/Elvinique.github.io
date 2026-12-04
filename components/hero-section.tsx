@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ArrowDown, Check, ChevronDown, Copy, Github, Linkedin, Mail } from "lucide-react";
 import { profile } from "@/data/portfolio";
-import { TechIcon } from "@/components/tech-icon";
 
 const HERO_ROLES = [
   "Full-Stack, Mobile & Backend Software Engineer",
@@ -19,13 +18,6 @@ const HERO_PROOF = [
   { value: "Top 10 Finalist", label: "GITEX Nigeria 2026" },
 ] as const;
 
-const FLOATING_STACK = [
-  { name: "Go", positionClass: "-top-2 left-3 sm:left-4 float-chip-1" },
-  { name: "Python", positionClass: "top-6 -right-2 sm:-right-3 float-chip-2" },
-  { name: "TypeScript", positionClass: "bottom-6 -left-2 sm:-left-3 float-chip-3" },
-  { name: "Flutter", positionClass: "-bottom-2 right-4 sm:right-5 float-chip-4" },
-] as const;
-
 export function HeroSection() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -36,7 +28,7 @@ export function HeroSection() {
 
     const timer = window.setInterval(() => {
       setRoleIndex((prev) => (prev + 1) % HERO_ROLES.length);
-    }, 3400);
+    }, 3800);
 
     return () => window.clearInterval(timer);
   }, []);
@@ -60,7 +52,7 @@ export function HeroSection() {
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 w-full">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-14">
-          {/* Portrait with rotating aura + floating core stack icons */}
+          {/* Clean Portrait with subtle rotating gradient halo */}
           <div className="lg:w-1/3 flex justify-center hero-entrance hero-delay-1">
             <div className="relative group w-56 h-56 sm:w-64 sm:h-64">
               <div
@@ -82,21 +74,10 @@ export function HeroSection() {
                   className="w-full h-full object-cover object-[center_14%] scale-105 transition-transform duration-700 group-hover:scale-110"
                 />
               </div>
-
-              {FLOATING_STACK.map((item) => (
-                <div
-                  key={item.name}
-                  data-tooltip={item.name}
-                  aria-label={item.name}
-                  className={`tech-badge ${item.positionClass} !absolute z-20 !w-10 !h-10 !rounded-xl bg-white/90 dark:bg-gray-900/90 backdrop-blur-md shadow-lg border border-gray-200/80 dark:border-gray-700/80`}
-                >
-                  <TechIcon name={item.name} size={20} />
-                </div>
-              ))}
             </div>
           </div>
 
-          {/* Copy, animated name, CTAs, and proof strip */}
+          {/* Copy, animated name, smooth crossfading role line, CTAs, and proof strip */}
           <div className="lg:w-2/3 text-center lg:text-left">
             <div className="hero-entrance hero-delay-1 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800/85 border border-gray-200/80 dark:border-gray-700/80 backdrop-blur-sm mb-5 shadow-2xs">
               <span className="relative flex h-2.5 w-2.5">
@@ -108,19 +89,42 @@ export function HeroSection() {
               </span>
             </div>
 
-            <h1 className="hero-entrance hero-delay-2 text-4xl sm:text-5xl lg:text-6xl font-bold mb-3 tracking-tight">
-              <span className="hero-name-shimmer bg-clip-text text-transparent inline-block">
-                {profile.name}
+            {/* Word-by-word animated entrance + continuous light shimmer */}
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-3 tracking-tight">
+              <span className="sr-only">{profile.name}</span>
+              <span aria-hidden="true" className="inline-flex flex-wrap justify-center lg:justify-start gap-x-3">
+                {profile.name.split(" ").map((word, wordIdx) => (
+                  <span
+                    key={word}
+                    className="hero-letter"
+                    style={{ animationDelay: `${0.08 + wordIdx * 0.14}s` }}
+                  >
+                    <span className="hero-name-shimmer bg-clip-text text-transparent inline-block">
+                      {word}
+                    </span>
+                  </span>
+                ))}
               </span>
             </h1>
 
-            <div className="hero-entrance hero-delay-3 min-h-[2.25rem] mb-7 flex items-center justify-center lg:justify-start">
-              <p
-                key={roleIndex}
-                className="role-fade-in text-xl lg:text-2xl text-gray-600 dark:text-gray-300 font-normal"
-              >
-                {HERO_ROLES[roleIndex]}
-              </p>
+            {/* Smooth overlapping crossfade + gentle glide for rotating specialties */}
+            <div className="hero-entrance hero-delay-3 grid mb-7 items-center justify-items-center lg:justify-items-start">
+              {HERO_ROLES.map((role, index) => {
+                const isActive = index === roleIndex;
+                return (
+                  <p
+                    key={role}
+                    aria-hidden={!isActive}
+                    className={`[grid-area:1/1] text-xl lg:text-2xl text-gray-600 dark:text-gray-300 font-normal transition-all duration-700 ease-out ${
+                      isActive
+                        ? "opacity-100 translate-y-0 blur-0"
+                        : "opacity-0 translate-y-2 blur-[2px] pointer-events-none select-none"
+                    }`}
+                  >
+                    {role}
+                  </p>
+                );
+              })}
             </div>
 
             {/* Row 1: Primary email CTA + Copy button */}
