@@ -194,6 +194,129 @@ a {
   font-weight: 700;
 }
 
+/* =========================================================
+   Hero Animations & Premium Micro-Interactions
+   ========================================================= */
+
+.hero-dot-grid {
+  background-image: radial-gradient(rgba(17, 24, 39, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 72% 65% at 50% 45%, black 25%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 65% at 50% 45%, black 25%, transparent 90%);
+}
+
+.dark .hero-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+}
+
+.hero-name-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    #16a34a 0%,
+    #3ddc84 22%,
+    #4b8bbe 50%,
+    #38bdf8 72%,
+    #3ddc84 90%,
+    #16a34a 100%
+  );
+  background-size: 220% auto;
+  animation: name-shimmer 7s ease-in-out infinite;
+}
+
+.dark .hero-name-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    #3ddc84 0%,
+    #4b8bbe 28%,
+    #60a5fa 52%,
+    #3ddc84 78%,
+    #4b8bbe 100%
+  );
+}
+
+@keyframes name-shimmer {
+  0% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+  100% {
+    background-position: 0% center;
+  }
+}
+
+.hero-entrance {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  animation: hero-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-delay-1 { animation-delay: 0.04s; }
+.hero-delay-2 { animation-delay: 0.12s; }
+.hero-delay-3 { animation-delay: 0.2s; }
+.hero-delay-4 { animation-delay: 0.28s; }
+.hero-delay-5 { animation-delay: 0.36s; }
+.hero-delay-6 { animation-delay: 0.44s; }
+
+@keyframes hero-rise {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes role-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.role-fade-in {
+  animation: role-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.portrait-ring-spin {
+  animation: ring-spin 16s linear infinite;
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.float-chip-1 {
+  animation: float-chip 5.2s ease-in-out infinite;
+}
+
+.float-chip-2 {
+  animation: float-chip 6.1s ease-in-out 0.8s infinite;
+}
+
+.float-chip-3 {
+  animation: float-chip 5.6s ease-in-out 1.4s infinite;
+}
+
+.float-chip-4 {
+  animation: float-chip 6.4s ease-in-out 0.4s infinite;
+}
+
+@keyframes float-chip {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -204,7 +327,8 @@ a {
     transition-duration: 0.01ms !important;
   }
 
-  .reveal-block {
+  .reveal-block,
+  .hero-entrance {
     opacity: 1 !important;
     transform: none !important;
   }

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
   Award,
   Briefcase,
@@ -14,6 +13,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
+import { HeroSection } from "@/components/hero-section";
 import { Reveal } from "@/components/reveal";
 import { ProjectsSection } from "@/components/projects-section";
 import { TechIcon } from "@/components/tech-icon";
@@ -37,68 +37,7 @@ export default function Home() {
 
       <main className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* 1. Hero Section */}
-        <section
-          id="home"
-          className="min-h-screen flex items-center justify-center pt-24 pb-12 md:pt-16"
-        >
-          <div className="max-w-5xl mx-auto px-4 w-full">
-            <div className="flex flex-col lg:flex-row items-center gap-12">
-              <div className="lg:w-1/3 relative group">
-                <div className="absolute -inset-1 bg-gradient-to-r from-[#3DDC84] to-[#4B8BBE] rounded-full blur-md opacity-35 group-hover:opacity-60 transition duration-1000" />
-                <div className="relative aspect-square w-56 sm:w-64 mx-auto rounded-full border-4 border-[#3DDC84] dark:border-[#4B8BBE] shadow-xl overflow-hidden bg-white">
-                  <Image
-                    src={profile.headshotSrc}
-                    alt={profile.name}
-                    width={420}
-                    height={476}
-                    priority
-                    className="w-full h-full object-cover object-[center_14%] scale-105"
-                  />
-                </div>
-              </div>
-
-              <div className="lg:w-2/3 text-center lg:text-left">
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 tracking-tight bg-gradient-to-r from-[#3DDC84] to-[#4B8BBE] bg-clip-text text-transparent">
-                  {profile.name}
-                </h1>
-                <p className="text-xl lg:text-2xl text-gray-600 dark:text-gray-300 mb-8 font-normal">
-                  {profile.role}
-                </p>
-
-                <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-5">
-                  <a
-                    href={`mailto:${profile.email}`}
-                    className="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-gradient-to-r from-[#3DDC84] to-[#073042] dark:from-[#4B8BBE] dark:to-[#306998] text-white font-medium hover:opacity-95 transition-all duration-300 hover:scale-105 shadow-md"
-                  >
-                    <Mail className="w-5 h-5" />
-                    <span>{profile.email}</span>
-                  </a>
-                </div>
-
-                <div className="flex flex-wrap justify-center lg:justify-start gap-4">
-                  <a
-                    href={profile.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-medium hover:opacity-90 transition-all duration-300 hover:scale-105 shadow-sm"
-                  >
-                    <Github className="w-5 h-5" />
-                    <span>GitHub</span>
-                  </a>
-                  <a
-                    href={profile.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#0A66C2] text-white font-medium hover:opacity-90 transition-all duration-300 hover:scale-105 shadow-sm"
-                  >
-                    <Linkedin className="w-5 h-5" />
-                    <span>LinkedIn</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <HeroSection />
 
         {/* 2. About Me & Skills Section */}
         <Reveal>
