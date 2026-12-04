@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: "Emmanuel Tabah — Software Engineer",
   description:
     "Portfolio of Emmanuel Tabah: full-stack, mobile, and backend engineering across Go, Python, TypeScript, and Flutter.",
-  metadataBase: new URL("https://example.com"),
+  metadataBase: new URL("https://elvinique.github.io"),
   openGraph: {
     title: "Emmanuel Tabah — Software Engineer",
     description:
