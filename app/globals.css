@@ -209,54 +209,37 @@ a {
   background-image: radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px);
 }
 
-.hero-name-shimmer {
-  background-image: linear-gradient(
-    110deg,
-    #15803d 0%,
-    #3ddc84 22%,
-    #4b8bbe 40%,
-    #a7f3d0 50%,
-    #38bdf8 60%,
-    #4b8bbe 78%,
-    #15803d 100%
-  );
-  background-size: 280% auto;
-  animation: name-shimmer 4.8s linear infinite;
+.hero-name-gradient {
+  background-image: linear-gradient(95deg, #16a34a 0%, #3ddc84 42%, #4b8bbe 100%);
 }
 
-.dark .hero-name-shimmer {
-  background-image: linear-gradient(
-    110deg,
-    #3ddc84 0%,
-    #4b8bbe 24%,
-    #e0f2fe 48%,
-    #60a5fa 62%,
-    #3ddc84 82%,
-    #4b8bbe 100%
-  );
-  background-size: 280% auto;
+.dark .hero-name-gradient {
+  background-image: linear-gradient(95deg, #3ddc84 0%, #4b8bbe 55%, #60a5fa 100%);
 }
 
-@keyframes name-shimmer {
-  0% {
-    background-position: 200% center;
-  }
-  100% {
-    background-position: -80% center;
-  }
-}
-
-.hero-letter {
+.typewriter-cursor {
   display: inline-block;
-  opacity: 0;
-  transform: translate3d(0, 18px, 0) scale(0.96);
-  animation: letter-reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  width: 3px;
+  height: 0.88em;
+  margin-left: 4px;
+  vertical-align: -0.06em;
+  border-radius: 2px;
+  background: #3ddc84;
+  animation: cursor-blink 0.9s steps(2, start) infinite;
 }
 
-@keyframes letter-reveal {
-  to {
+.dark .typewriter-cursor {
+  background: #4b8bbe;
+}
+
+@keyframes cursor-blink {
+  0%,
+  49% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50%,
+  100% {
+    opacity: 0;
   }
 }
 
@@ -301,8 +284,7 @@ a {
   }
 
   .reveal-block,
-  .hero-entrance,
-  .hero-letter {
+  .hero-entrance {
     opacity: 1 !important;
     transform: none !important;
   }
