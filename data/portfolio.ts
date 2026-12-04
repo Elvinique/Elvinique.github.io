@@ -205,7 +205,7 @@ export const projects: PortfolioProject[] = [
       { name: "Docker", isMain: false },
       { name: "GitHub Actions", isMain: false },
     ],
-    links: [],
+    links: [{ label: "Live Demo", href: "https://faithwedsjoe2026.com.ng", kind: "demo" }],
   },
   {
     id: 6,
