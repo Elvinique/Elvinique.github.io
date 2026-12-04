@@ -1,18 +1,45 @@
 import type { Metadata } from "next";
+import { Fira_Code, Inter } from "next/font/google";
 import "./globals.css";
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const firaCode = Fira_Code({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Emmanuel Tabah — Full-Stack Software Engineer",
+  title: "Emmanuel Tabah — Software Engineer",
   description:
-    "Portfolio of Emmanuel Tabah: full-stack engineering, backend systems, product development and open-source contributions.",
+    "Portfolio of Emmanuel Tabah: full-stack, mobile, and backend engineering across Go, Python, TypeScript, and Flutter.",
   metadataBase: new URL("https://example.com"),
   openGraph: {
-    title: "Emmanuel Tabah — Full-Stack Software Engineer",
+    title: "Emmanuel Tabah — Software Engineer",
     description:
-      "Building thoughtful web products, dependable backend systems and useful integrations.",
+      "Building backend systems, mobile apps, and AI-powered products with Go, Python, TypeScript, and Flutter.",
     type: "website",
   },
 };
+
+const themeScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem('theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (stored === 'dark' || (!stored && prefersDark)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -20,8 +47,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html
+      lang="en"
+      className={`scroll-smooth ${inter.variable} ${firaCode.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300 antialiased">
+        {children}
+      </body>
     </html>
   );
 }
