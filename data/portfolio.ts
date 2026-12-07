@@ -257,7 +257,7 @@ export const workTimeline: WorkTimelineItem[] = [
     kind: "work",
     position: "Fellow, Learn2Earn NG (Cohort 1)",
     company: "Yaba HQ, Lagos",
-    period: "Nov 2026 – Present",
+    period: "Feb 2026 – Present",
     type: "Fellowship",
     iconName: "Python",
     achievements: [
