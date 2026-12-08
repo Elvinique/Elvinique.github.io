@@ -53,6 +53,17 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
           {project.description}
         </p>
 
+        {project.ecosystemNote && (
+          <div className="mb-5 pl-3.5 py-1 border-l-2 border-[#3DDC84]/70 dark:border-[#4B8BBE]/70">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-800 dark:text-gray-200 mb-1">
+              {project.ecosystemNote.title}
+            </h4>
+            <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              {project.ecosystemNote.text}
+            </p>
+          </div>
+        )}
+
         <ul className="flex flex-wrap gap-2 mb-5 p-0 list-none" aria-label="Technologies used">
           {project.technologies.map((tech) => (
             <li

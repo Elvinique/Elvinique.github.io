@@ -9,6 +9,11 @@ export type ProjectLink = {
   kind: "code" | "demo";
 };
 
+export type ProjectEcosystemNote = {
+  title: string;
+  text: string;
+};
+
 export type PortfolioProject = {
   id: number;
   title: string;
@@ -17,8 +22,21 @@ export type PortfolioProject = {
   accentFrom: string;
   accentTo: string;
   description: string;
+  ecosystemNote?: ProjectEcosystemNote;
   technologies: TechTag[];
   links: ProjectLink[];
+};
+
+export type TechnologyProgramme = {
+  id: string;
+  organization: "GitHub" | "NVIDIA";
+  programme: string;
+  status: string;
+  achievement?: string;
+  year: string;
+  description: string;
+  officialUrl: string;
+  officialLabel: string;
 };
 
 export type WorkTimelineItem = {
@@ -97,6 +115,10 @@ export const projects: PortfolioProject[] = [
     accentTo: "#4B8BBE",
     description:
       "Offline-first multilingual Bible study, audio, and AI platform spanning 24 translations across a Flutter Android app and Next.js 16 web app, backed by Supabase, a Kokoro-TTS/FFmpeg Cloudflare R2 audio pipeline, and resilient Gemini/Groq/Hugging Face AI fallback.",
+    ecosystemNote: {
+      title: "Engineering & Technology Ecosystem",
+      text: "Participation in GitHub Education and acceptance into the NVIDIA 6G Developer Program support ongoing developer tooling, open-source workflow discipline, and research into low-bandwidth, AI-native mobile architectures that inform Inspire's long-term technical direction.",
+    },
     technologies: [
       { name: "Next.js", isMain: true },
       { name: "TypeScript", isMain: true },
@@ -326,5 +348,31 @@ export const educationTimeline: EducationTimelineItem[] = [
       "DataCamp Scholarship Recipient via Nithub (2026) & Data Analysis Certificate — 8th Gear Hub (Feb 2026).",
       "Career Essentials in Generative AI & System Administration (Microsoft & LinkedIn).",
     ],
+  },
+];
+
+export const technologyProgrammes: TechnologyProgramme[] = [
+  {
+    id: "github-education",
+    organization: "GitHub",
+    programme: "GitHub Education",
+    status: "Approved",
+    achievement: "Verified Student Developer",
+    year: "2026",
+    description:
+      "Approved for GitHub Education student benefits, including access to GitHub Pro features, eligible Student Developer Pack resources and professional development tools.",
+    officialUrl: "https://education.github.com/",
+    officialLabel: "Official website",
+  },
+  {
+    id: "nvidia-6g",
+    organization: "NVIDIA",
+    programme: "NVIDIA 6G Developer Program",
+    status: "Application Approved",
+    year: "2026",
+    description:
+      "Accepted into NVIDIA's 6G developer ecosystem, focused on next-generation wireless communications, AI-native networking and emerging 6G technologies.",
+    officialUrl: "https://developer.nvidia.com/6g-program/",
+    officialLabel: "Official programme page",
   },
 ];

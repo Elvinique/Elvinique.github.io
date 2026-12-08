@@ -8,6 +8,7 @@ import {
   siFlutter,
   siGin,
   siGit,
+  siGithub,
   siGithubactions,
   siGo,
   siGooglegemini,
@@ -15,6 +16,7 @@ import {
   siMongodb,
   siNextdotjs,
   siNodedotjs,
+  siNvidia,
   siPaypal,
   siPostgresql,
   siPython,
@@ -65,6 +67,8 @@ const SIMPLE_ICON_MAP: Record<string, IconSpec> = {
   Linux: { icon: siLinux, color: "#D99B00" },
   "Tailwind CSS": { icon: siTailwindcss, color: "#06B6D4" },
   Vite: { icon: siVite, color: "#646CFF" },
+  GitHub: { icon: siGithub, color: "#181717", darkInvert: true },
+  NVIDIA: { icon: siNvidia, color: "#76B900" },
 };
 
 const FIBER_PATH =

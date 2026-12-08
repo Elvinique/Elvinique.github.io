@@ -16,6 +16,7 @@ import { SiteHeader } from "@/components/site-header";
 import { HeroSection } from "@/components/hero-section";
 import { Reveal } from "@/components/reveal";
 import { ProjectsSection } from "@/components/projects-section";
+import { ProgrammesSection } from "@/components/programmes-section";
 import { TechIcon } from "@/components/tech-icon";
 import {
   educationTimeline,
@@ -116,7 +117,12 @@ export default function Home() {
           <ProjectsSection />
         </Reveal>
 
-        {/* 4. Experience & Education Timeline */}
+        {/* 4. Recognition & Technology Programmes */}
+        <Reveal>
+          <ProgrammesSection />
+        </Reveal>
+
+        {/* 5. Experience & Education Timeline */}
         <Reveal>
           <section id="experience" className="py-20 scroll-mt-16">
             <div className="max-w-5xl mx-auto px-4">
@@ -233,7 +239,7 @@ export default function Home() {
           </section>
         </Reveal>
 
-        {/* 5. Contact Section */}
+        {/* 6. Contact Section */}
         <Reveal>
           <section id="contact" className="py-20 scroll-mt-16">
             <div className="max-w-4xl mx-auto px-4">

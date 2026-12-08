@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {
+  Award,
   Briefcase,
   GraduationCap,
   Home,
@@ -18,6 +19,7 @@ const NAV_LINKS = [
   { id: "home", href: "#home", text: "Start", Icon: Home },
   { id: "about", href: "#about", text: "About Me", Icon: User },
   { id: "projects", href: "#projects", text: "Projects", Icon: Briefcase },
+  { id: "programmes", href: "#programmes", text: "Programmes", Icon: Award },
   { id: "experience", href: "#experience", text: "Education", Icon: GraduationCap },
   { id: "contact", href: "#contact", text: "Contact", Icon: Mail },
 ] as const;
@@ -115,7 +117,7 @@ export function SiteHeader() {
               </div>
             </a>
 
-            <div className="hidden md:flex items-center md:space-x-6 lg:space-x-8 md:absolute md:left-1/2 md:-translate-x-1/2">
+            <div className="hidden md:flex items-center md:space-x-4 lg:space-x-7 md:absolute md:left-1/2 md:-translate-x-1/2">
               {NAV_LINKS.map(({ id, href, text, Icon }) => {
                 const isActive = activeSection === id;
                 return (
